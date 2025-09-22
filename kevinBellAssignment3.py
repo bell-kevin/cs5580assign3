@@ -73,11 +73,13 @@ def safe_numeric(df, cols):
     return df
 
 def exclude_non_states(df):
-    # The instructions explicitly say "Puerto Rico" is not a state.
-    # Keep everything else (including DC).
-    if "State" in df.columns:
-        return df[df["State"] != "Puerto Rico"].copy()
-    return df
+    """Remove rows that aren't part of the 50 U.S. states."""
+    if "State" not in df.columns:
+        return df
+
+    # Treat both Puerto Rico and the District of Columbia as non-states.
+    mask = ~df["State"].isin(["Puerto Rico", "District of Columbia"])
+    return df[mask].copy()
 
 # -------------------------------
 # Load data
